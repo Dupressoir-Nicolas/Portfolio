@@ -30,6 +30,31 @@
   .news-links a:hover{ color:#fff; }
   .news-links a.pdf-missing{ color:#8a6a6a; border-bottom-style:dashed; cursor:not-allowed; }
   .news-links a.pdf-missing:hover{ color:#8a6a6a; }
+  .news-check{ font-size:.76rem; line-height:1.45; color:#bfa9a5; margin:-.3rem 0 .7rem; padding-left:.6rem; border-left:2px solid rgba(34,211,238,.45); }
+  .news-check strong{ color: var(--cyan, #22d3ee); font-weight:600; }
+  .news-tool{ font-family: var(--font-mono, 'JetBrains Mono', monospace); font-size:.62rem; text-transform:uppercase; letter-spacing:.05em; color: var(--cyan, #22d3ee); margin:.1rem 0 .35rem; }
+  .news-tag{ display:inline-block; margin-left:.4rem; padding:0 .35rem; border:1px solid rgba(34,211,238,.5); border-radius:3px; color: var(--cyan, #22d3ee); }
+  .veille-problem{ margin-top:.6rem; }
+  .veille-problem strong{ color:#e57373; }
+  .veille-bornes{ list-style:none; padding:0; margin:.6rem 0; display:grid; gap:.35rem; }
+  .veille-bornes li{ font-size:.85rem; }
+  .veille-bornes li span{ font-family: var(--font-mono, 'JetBrains Mono', monospace); font-size:.62rem; text-transform:uppercase; color: var(--cyan, #22d3ee); margin-right:.5rem; }
+  .veille-method{ font-size:.8rem; color:#c9a8a8; }
+  .tools-compare{ margin-bottom:2rem; }
+  .tools-title{ font-family: var(--font-title, 'Orbitron', monospace); font-size:.8rem; letter-spacing:.15em; text-transform:uppercase; color: var(--cyan, #00e5ff); margin-bottom:.6rem; }
+  .tools-legend, .tools-note{ font-family: var(--font-mono, 'JetBrains Mono', monospace); font-size:.64rem; color:#9fb3c8; margin:.3rem 0 .8rem; }
+  .tools-table{ width:100%; border-collapse:collapse; font-size:.85rem; }
+  .tools-table th{ font-family: var(--font-mono, 'JetBrains Mono', monospace); font-size:.6rem; text-transform:uppercase; letter-spacing:.06em; color:#9fb3c8; text-align:center; padding:.45rem .4rem; border-bottom:1px solid var(--border, #1e2d4a); }
+  .tools-table th:first-child, .tools-table td:first-child{ text-align:left; }
+  .tools-table td{ padding:.5rem .4rem; border-bottom:1px solid rgba(30,45,74,.6); text-align:center; color: var(--txt-hi, #e8f4ff); }
+  .tools-table td.tool-type{ font-family: var(--font-mono, 'JetBrains Mono', monospace); font-size:.62rem; color:#9fb3c8; }
+  .tools-table td.score{ font-family: var(--font-mono, 'JetBrains Mono', monospace); font-weight:700; color: var(--cyan, #00e5ff); }
+  .tools-table tr.sep td{ font-family: var(--font-mono, 'JetBrains Mono', monospace); font-size:.62rem; text-transform:uppercase; letter-spacing:.08em; color: var(--green, #39ff89); text-align:left; padding-top:1rem; border-bottom:none; }
+  .tools-table tr.best td{ background: rgba(0,229,255,.06); }
+  .star{ font-size:1.45rem; line-height:1; }
+  .star.full{ color: var(--cyan, #00e5ff); }
+  .star.empty{ color: rgba(232,244,255,.18); }
+  .star.half{ background: linear-gradient(90deg, var(--cyan, #00e5ff) 50%, rgba(232,244,255,.18) 50%); -webkit-background-clip:text; background-clip:text; color:transparent; }
 </style>
 </head>
 <body>
@@ -56,8 +81,35 @@
 
   <div class="panel veille-intro">
     <div class="veille-subject">Sujet de veille : <span>Les nouvelles technologies de transmission de données à très haut débit</span></div>
-    <p>Suivi régulier de l'actualité liée aux réseaux terrestres à très haut débit, aux communications spatiales et satellites, ainsi qu'aux records et innovations en transmission de données.</p>
+    <p class="veille-problem"><strong>Problématique :</strong> Fibre optique ou laser spatial : quelle technologie portera le très haut débit de demain, et pour quels usages ?</p>
+    <ul class="veille-bornes">
+      <li><span>Borne 1</span>Réseaux terrestres à très haut débit : fibre optique, câbles sous-marins</li>
+      <li><span>Borne 2</span>Communications spatiales : liaisons laser, constellations de satellites</li>
+    </ul>
+    <p>Les records de transmission portent le tag « Records ». Fils rouges suivis dans le temps : Astrolight (mars, mai, octobre), records de CICT (mars, octobre) et Starlink V3 (juin à septembre).</p>
+    <p class="veille-method">Démarche : recherche ponctuelle de mars à novembre 2026, puis test d'outils de veille à partir de décembre 2026 (comparatif en cours).</p>
     <p style="margin-top:.5rem;font-family:var(--font-mono);font-size:.62rem;color:var(--cyan)">Périmètre : Mars 2026 → Mars 2027 — 2 articles / mois</p>
+  </div>
+
+  <div class="panel tools-compare">
+    <div class="tools-title">Comparatif des outils de veille</div>
+    <p class="tools-legend">1 étoile = 1 critère : ① Ciblage · ② Fiabilité · ③ Couverture · ④ Organisation · ⑤ Accessibilité</p>
+    <div style="overflow-x:auto">
+      <table class="tools-table">
+        <thead><tr><th>Outil</th><th>Type</th><th>Ciblage</th><th>Fiabilité</th><th>Couverture</th><th>Organisation</th><th>Accessibilité</th><th>Note</th></tr></thead>
+        <tbody>
+          <tr><td>Inoreader</td><td class="tool-type">Agrégateur RSS</td><td><span class="star half" title="Ciblage : 0,5">★</span></td><td><span class="star full" title="Fiabilité : 1">★</span></td><td><span class="star full" title="Couverture : 1">★</span></td><td><span class="star full" title="Organisation : 1">★</span></td><td><span class="star full" title="Accessibilité : 1">★</span></td><td class="score">4,5 / 5</td></tr>
+          <tr><td>Feeder</td><td class="tool-type">Agrégateur RSS</td><td><span class="star half" title="Ciblage : 0,5">★</span></td><td><span class="star full" title="Fiabilité : 1">★</span></td><td><span class="star full" title="Couverture : 1">★</span></td><td><span class="star half" title="Organisation : 0,5">★</span></td><td><span class="star full" title="Accessibilité : 1">★</span></td><td class="score">4 / 5</td></tr>
+          <tr><td>Talkwalker Alerts</td><td class="tool-type">Alerte</td><td><span class="star full" title="Ciblage : 1">★</span></td><td><span class="star half" title="Fiabilité : 0,5">★</span></td><td><span class="star full" title="Couverture : 1">★</span></td><td><span class="star empty" title="Organisation : 0">★</span></td><td><span class="star full" title="Accessibilité : 1">★</span></td><td class="score">3,5 / 5</td></tr>
+          <tr><td>Google Alerts</td><td class="tool-type">Alerte</td><td><span class="star half" title="Ciblage : 0,5">★</span></td><td><span class="star half" title="Fiabilité : 0,5">★</span></td><td><span class="star full" title="Couverture : 1">★</span></td><td><span class="star empty" title="Organisation : 0">★</span></td><td><span class="star full" title="Accessibilité : 1">★</span></td><td class="score">3 / 5</td></tr>
+          <tr><td>Feedly</td><td class="tool-type">Agrégateur RSS</td><td><span class="star half" title="Ciblage : 0,5">★</span></td><td><span class="star full" title="Fiabilité : 1">★</span></td><td><span class="star half" title="Couverture : 0,5">★</span></td><td><span class="star half" title="Organisation : 0,5">★</span></td><td><span class="star half" title="Accessibilité : 0,5">★</span></td><td class="score">3 / 5</td></tr>
+          <tr class="sep"><td colspan="8">Les 2 meilleurs, avec Claude en filtre supplémentaire</td></tr>
+          <tr class="best"><td>Inoreader + Claude</td><td class="tool-type">Agrégateur + filtre IA</td><td><span class="star full" title="Ciblage : 1">★</span></td><td><span class="star full" title="Fiabilité : 1">★</span></td><td><span class="star full" title="Couverture : 1">★</span></td><td><span class="star full" title="Organisation : 1">★</span></td><td><span class="star full" title="Accessibilité : 1">★</span></td><td class="score">5 / 5</td></tr>
+          <tr><td>Feeder + Claude</td><td class="tool-type">Agrégateur + filtre IA</td><td><span class="star full" title="Ciblage : 1">★</span></td><td><span class="star full" title="Fiabilité : 1">★</span></td><td><span class="star full" title="Couverture : 1">★</span></td><td><span class="star half" title="Organisation : 0,5">★</span></td><td><span class="star full" title="Accessibilité : 1">★</span></td><td class="score">4,5 / 5</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="tools-note">Notation provisoire (décembre 2026), établie d'après la documentation officielle des outils. Elle sera mise à jour avec les résultats de mes tests. Claude remplace les filtres payants : il classe les articles par borne, écarte le hors sujet et cherche une 2e source, que je vérifie. Choix pressenti : Inoreader + Claude, avec les alertes Talkwalker en entrée.</p>
   </div>
 
   <div class="veille-grid">
@@ -67,33 +119,41 @@
 
       <article class="news-card">
         <div class="news-card-top"><span class="news-num">01</span></div>
-        <h3 class="news-card-title">Record Mondial sur Fibre Optique 430 Tbps</h3>
-        <div class="news-bornage">Bornage : Réseaux terrestres à très haut débit / Records de transmission</div>
+        <div class="news-tool">Outil : recherche ponctuelle (phase 1)</div>
+        <h3 class="news-card-title">Record : 2,5 Pb/s en temps réel sur une fibre à 24 cœurs</h3>
+        <div class="news-bornage">Bornage : Réseaux terrestres à très haut débit<span class="news-tag">Records</span></div>
         <div class="news-meta">
-          <span>📅 20 mars 2026</span>
-          <span>Source : ACS – Information Age</span>
-          <span>Auteur : David Braue</span>
+          <span>📅 25 mars 2026</span>
+          <span>Source : Global Times</span>
+          <span>Auteur : Ma Jingjing</span>
+          <span>Trouvée le : 8 décembre 2026</span>
         </div>
-        <p class="news-resume">Une équipe de chercheurs britanniques et japonais a établi un nouveau record mondial en transmettant des données à 430 térabits par seconde (Tbps) sur une fibre optique standard, surpassant leur précédent record de 402 Tbps. Cette avancée, utilisant des longueurs d'onde O-band et une transmission tri-mode, optimise l'efficacité spectrale tout en ouvrant la voie à des capacités réseau accrues.</p>
+        <p class="news-resume">Le groupe chinois CICT, avec le laboratoire Peng Cheng et FiberHome Fujikura, annonce le 24 mars 2026 une transmission de 2,5 Pb/s, en temps réel et dans les deux sens, sur une fibre monomode à 24 cœurs. Cela représente environ 290 000 Go par seconde.</p>
+        <p class="news-check"><strong>Vérification :</strong> La source chinoise donne les mêmes chiffres et précise 10,3 km de fibre et les bandes S, C et L. Fil rouge : la même équipe atteint 3,2 Pb/s en octobre.</p>
         <div class="news-links">
-          <a href="https://ia.acs.org.au/article/2026/new-internet-speed-record-hits-430tbps-over-fibre.html" target="_blank" rel="noopener">Lire l'article ↗</a>
-          <a href="pdf/News_2026_03_20.pdf" target="_blank" rel="noopener">Voir le PDF 📄</a>
+          <a href="https://www.globaltimes.cn/page/202603/1357533.shtml" target="_blank" rel="noopener">Lire l'article ↗</a>
+          <a href="https://www.stdaily.com/web/gdxw/2026-03/25/content_492025.html" target="_blank" rel="noopener">2e source : Science and Technology Daily (en chinois) ↗</a>
+          <a class="pdf-missing" href="#">PDF à ajouter 📄</a>
         </div>
       </article>
 
       <article class="news-card">
         <div class="news-card-top"><span class="news-num">02</span></div>
-        <h3 class="news-card-title">Record Chinois de Communication Laser Satellite-Sol à 120 Gbps</h3>
-        <div class="news-bornage">Bornage : Communications spatiales et satellites</div>
+        <div class="news-tool">Outil : recherche ponctuelle (phase 1)</div>
+        <h3 class="news-card-title">Astrolight envoie ses premiers terminaux laser en orbite</h3>
+        <div class="news-bornage">Bornage : Communications spatiales</div>
         <div class="news-meta">
-          <span>📅 30 mars 2026</span>
-          <span>Source : CGTN</span>
-          <span>Auteur : Non précisé</span>
+          <span>📅 31 mars 2026</span>
+          <span>Source : ESA</span>
+          <span>Auteur : Non précisé (communiqué)</span>
+          <span>Trouvée le : 8 décembre 2026</span>
         </div>
-        <p class="news-resume">La Chine a réussi une expérience d'application opérationnelle de communication laser satellite-sol à une vitesse dépassant 100 Gbps. L'expérience a atteint 120 Gbps avec la transmission réussie d'images de télédétection haute qualité. Ce résultat succède aux records de 10 Gbps (2023) et 60 Gbps (2025) de l'Institut de Recherche en Information Aérospatiale (AIR) de l'Académie Chinoise des Sciences.</p>
+        <p class="news-resume">Le 30 mars 2026, la mission SpaceX Transporter-16 a mis en orbite 119 charges utiles, dont les CubeSats grecs PeakSat et ERMIS-3. Tous deux embarquent le terminal laser ATLAS-1 de la société lituanienne Astrolight, qui doit tester des liaisons satellite-sol avec des stations optiques en Grèce.</p>
+        <p class="news-check"><strong>Vérification :</strong> Payload confirme les 119 charges utiles et la présence d'ATLAS-1 sur PeakSat et ERMIS-3. Fil rouge : station au sol en mai, premières liaisons en octobre.</p>
         <div class="news-links">
-          <a href="https://news.cgtn.com/news/2026-01-30/China-sets-new-speed-record-on-space-ground-laser-communication-1KmreK1oD7y/p.html" target="_blank" rel="noopener">Lire l'article ↗</a>
-          <a href="pdf/News_2026_03_30.pdf" target="_blank" rel="noopener">Voir le PDF 📄</a>
+          <a href="https://www.esa.int/Applications/Connectivity_and_Secure_Communications/Seven_missions_launched_to_test_optimised_data_transfer_from_space" target="_blank" rel="noopener">Lire l'article ↗</a>
+          <a href="https://payloadspace.com/transporter-16-sends-119-payloads-to-orbit/" target="_blank" rel="noopener">2e source : Payload ↗</a>
+          <a class="pdf-missing" href="#">PDF à ajouter 📄</a>
         </div>
       </article>
     </div>
@@ -103,32 +163,40 @@
 
       <article class="news-card">
         <div class="news-card-top"><span class="news-num">01</span></div>
+        <div class="news-tool">Outil : recherche ponctuelle (phase 1)</div>
         <h3 class="news-card-title">Un projet de câble sous-marin pour sécuriser l'accès à Internet en Guinée équatoriale</h3>
-        <div class="news-bornage">Bornage : Réseaux Terrestres à Très Haut Débit</div>
+        <div class="news-bornage">Bornage : Réseaux terrestres à très haut débit</div>
         <div class="news-meta">
           <span>📅 3 avril 2026</span>
           <span>Source : SikaFinance</span>
           <span>Auteur : Non précisé</span>
+          <span>Trouvée le : 13 septembre 2026</span>
         </div>
-        <p class="news-resume">Une étude technique et financière présentée le 2 avril 2026 à Malabo évalue un raccordement à un nouveau câble sous-marin international, dans la continuité du câble de 266 km mis en service en 2023 entre Annobón et São Tomé, d'une capacité de 4,8 térabits.</p>
+        <p class="news-resume">La Guinée équatoriale étudie un investissement de 20 à 60 millions d'euros pour se raccorder au câble sous-marin international Medusa et limiter les coupures d'Internet. L'étude du cabinet MASON a été présentée début avril 2026 à Malabo. Le pays dispose déjà d'un câble de 266 km vers São Tomé, mis en service en 2023, d'une capacité de 4,8 térabits.</p>
+        <p class="news-check"><strong>Vérification :</strong> Osiris confirme le projet et le câble Medusa, mais date la présentation du vendredi 3 avril, alors que SikaFinance indique le 2 avril.</p>
         <div class="news-links">
           <a href="https://www.sikafinance.com/marches/guinee-equatoriale-un-projet-de-cable-sous-marin-a-20-60-millions-deuros-pour-securiser-lacces-a-internet_60867" target="_blank" rel="noopener">Lire l'article ↗</a>
+          <a href="https://www.osiris.sn/la-guinee-equatoriale-veut-se-connecter-a-un-nouveau-cable-pour-ameliorer-son.html" target="_blank" rel="noopener">2e source : Osiris ↗</a>
           <a href="pdf/News_2026_04_03.pdf" target="_blank" rel="noopener">Voir le PDF 📄</a>
         </div>
       </article>
 
       <article class="news-card">
         <div class="news-card-top"><span class="news-num">02</span></div>
+        <div class="news-tool">Outil : recherche ponctuelle (phase 1)</div>
         <h3 class="news-card-title">Un laser chinois transmet 1 Gbit/s depuis un satellite géostationnaire avec 2 watts seulement</h3>
-        <div class="news-bornage">Bornage : Communications Spatiales et Satellites</div>
+        <div class="news-bornage">Bornage : Communications spatiales</div>
         <div class="news-meta">
           <span>📅 22 avril 2026</span>
           <span>Source : Journal du Geek</span>
-          <span>Auteur : Paul Mercier</span>
+          <span>Auteur : Gregori Pujol</span>
+          <span>Trouvée le : 13 septembre 2026</span>
         </div>
-        <p class="news-resume">Depuis l'observatoire de Lijiang (Yunnan), une équipe chinoise a démontré une liaison laser descendante à 1 Gbit/s depuis un satellite géostationnaire à 36 705 km d'altitude, en n'utilisant que 2 watts de puissance d'émission — un rapport débit/puissance jamais documenté à cette distance.</p>
+        <p class="news-resume">Depuis l'observatoire de Lijiang (Yunnan), une équipe chinoise a démontré une liaison laser descendante à 1 Gbit/s depuis un satellite géostationnaire à 36 705 km d'altitude, avec seulement 2 watts de puissance d'émission. L'étude, parue dans Acta Optica Sinica, date de juin 2025 : l'article d'avril 2026 revient dessus.</p>
+        <p class="news-check"><strong>Vérification :</strong> Vozpopuli donne les mêmes chiffres (1 Gbit/s, 2 W, 36 705 km) et date la publication scientifique du 3 juin 2025 : ce n'est donc pas une découverte d'avril 2026.</p>
         <div class="news-links">
           <a href="https://www.journaldugeek.com/2026/04/22/depuis-lespace-un-laser-chinois-aussi-puissant-quune-veilleuse-vient-de-battre-starlink-a-son-propre-jeu/" target="_blank" rel="noopener">Lire l'article ↗</a>
+          <a href="https://www.vozpopuli.com/indux/nvestigadores-chinos-probaron-un-laser-de-2-vatios-desde-36-700-kilometros-y-transmitieron-un-gigabit-por-segundo-cinco-veces-la-velocidad-de-starlink/2417/" target="_blank" rel="noopener">2e source : Vozpopuli (en espagnol) ↗</a>
           <a href="pdf/News_2026_04_22.pdf" target="_blank" rel="noopener">Voir le PDF 📄</a>
         </div>
       </article>
@@ -139,33 +207,41 @@
 
       <article class="news-card">
         <div class="news-card-top"><span class="news-num">01</span></div>
-        <h3 class="news-card-title">Une station laser au sommet d'une montagne grecque pour tester les communications optiques par satellite</h3>
-        <div class="news-bornage">Bornage : Communications Spatiales et Satellites</div>
+        <div class="news-tool">Outil : recherche ponctuelle (phase 1)</div>
+        <h3 class="news-card-title">Orange lance Via Africa, un nouveau câble sous-marin entre l'Europe et l'Afrique</h3>
+        <div class="news-bornage">Bornage : Réseaux terrestres à très haut débit</div>
         <div class="news-meta">
-          <span>📅 18 mai 2026</span>
-          <span>Source : The Register</span>
-          <span>Auteur : Carly Page</span>
+          <span>📅 12 mai 2026</span>
+          <span>Source : Orange Wholesale (communiqué)</span>
+          <span>Auteur : Non précisé</span>
+          <span>Trouvée le : 8 décembre 2026</span>
         </div>
-        <p class="news-resume">La société lituanienne Astrolight a mis en service une nouvelle station optique au sol au sommet d'une montagne du nord de la Grèce, construite dans le cadre du projet PeakSat mené par l'Université Aristote de Thessalonique avec le soutien de l'ESA, pour tester des liaisons laser avec des CubeSats.</p>
+        <p class="news-resume">Orange et plusieurs partenaires africains ont signé le 12 mai 2026 un protocole d'accord pour construire Via Africa, un câble le long de la façade atlantique. Le tracé prévu relie la France, le Portugal, les Canaries, la Mauritanie, le Sénégal, la Guinée, la Côte d'Ivoire et le Nigeria. Le consortium finance d'abord une étude de tracé ; la mise en service est visée pour 2030.</p>
+        <p class="news-check"><strong>Vérification :</strong> AllAfrica reprend les mêmes pays et le même fonctionnement en consortium. La longueur et la capacité ne sont pas encore annoncées.</p>
         <div class="news-links">
-          <a href="https://www.theregister.com/networks/2026/05/18/europe-tests-laser-links-as-satellite-comms-outgrow-radio/5242012" target="_blank" rel="noopener">Lire l'article ↗</a>
-          <a href="pdf/News_2026_05_18.pdf" target="_blank" rel="noopener">Voir le PDF 📄</a>
+          <a href="https://wholesale.orange.com/wholesale/en/news/orange-wholesale-initiates-via-africa-subsea-cable-project-between-europe-and-africa.html" target="_blank" rel="noopener">Lire l'article ↗</a>
+          <a href="https://fr.allafrica.com/stories/202605150744.html" target="_blank" rel="noopener">2e source : AllAfrica ↗</a>
+          <a class="pdf-missing" href="#">PDF à ajouter 📄</a>
         </div>
       </article>
 
       <article class="news-card">
         <div class="news-card-top"><span class="news-num">02</span></div>
-        <h3 class="news-card-title">La 6G dépasse les 100 Gbps grâce à une puce optique japonaise</h3>
-        <div class="news-bornage">Bornage : Réseaux Terrestres à Très Haut Débit</div>
+        <div class="news-tool">Outil : recherche ponctuelle (phase 1)</div>
+        <h3 class="news-card-title">Une station laser au sommet d'une montagne grecque pour tester les communications optiques par satellite</h3>
+        <div class="news-bornage">Bornage : Communications spatiales</div>
         <div class="news-meta">
-          <span>📅 19 mai 2026</span>
-          <span>Source : Generation-NT</span>
-          <span>Auteur : Christian D.</span>
+          <span>📅 18 mai 2026</span>
+          <span>Source : The Register</span>
+          <span>Auteur : Carly Page</span>
+          <span>Trouvée le : 13 septembre 2026</span>
         </div>
-        <p class="news-resume">Des chercheurs de l'Université de Tokushima ont réalisé une transmission sans fil à 112 Gbps sur la bande 560 GHz grâce à un micropeigne à solitons, rendant le signal stable plus de 27 heures en continu contre 4 minutes auparavant.</p>
+        <p class="news-resume">Suite de la news de mars : la société lituanienne Astrolight a mis en service une station optique au sol au sommet d'une montagne du nord de la Grèce. Construite dans le cadre du projet PeakSat de l'Université Aristote de Thessalonique, avec le soutien de l'ESA, elle doit tester des liaisons laser avec les CubeSats lancés en mars.</p>
+        <p class="news-check"><strong>Vérification :</strong> Euronews confirme la mise en service de la station de Holomondas avec l'ESA, le ministère grec du Numérique et l'université de Thessalonique.</p>
         <div class="news-links">
-          <a href="https://www.generation-nt.com/actualites/soliton-microcombs-6g-tres-haut-debit-2075639" target="_blank" rel="noopener">Lire l'article ↗</a>
-          <a href="pdf/News_2026_05_19.pdf" target="_blank" rel="noopener">Voir le PDF 📄</a>
+          <a href="https://www.theregister.com/networks/2026/05/18/europe-tests-laser-links-as-satellite-comms-outgrow-radio/5242012" target="_blank" rel="noopener">Lire l'article ↗</a>
+          <a href="https://www.euronews.com/2026/05/21/greece-opens-laser-ground-station" target="_blank" rel="noopener">2e source : Euronews ↗</a>
+          <a href="pdf/News_2026_05_18.pdf" target="_blank" rel="noopener">Voir le PDF 📄</a>
         </div>
       </article>
     </div>
@@ -175,32 +251,40 @@
 
       <article class="news-card">
         <div class="news-card-top"><span class="news-num">01</span></div>
+        <div class="news-tool">Outil : recherche ponctuelle (phase 1)</div>
         <h3 class="news-card-title">Record mondial confirmé : 450 Tb/s sur un lien métropolitain en fibre déjà déployée</h3>
-        <div class="news-bornage">Bornage : Réseaux Terrestres à Très Haut Débit</div>
+        <div class="news-bornage">Bornage : Réseaux terrestres à très haut débit<span class="news-tag">Records</span></div>
         <div class="news-meta">
           <span>📅 1er juin 2026</span>
           <span>Source : NICT / EurekAlert</span>
-          <span>Auteur : Non précisé</span>
+          <span>Auteur : Non précisé (communiqué)</span>
+          <span>Trouvée le : 13 septembre 2026</span>
         </div>
-        <p class="news-resume">Le NICT (Japon) et cinq partenaires internationaux ont démontré 450 Tb/s sur un lien de 39 km entre l'University College London et un centre de données à Canary Wharf, en exploitant simultanément cinq bandes optiques (O, E, S, C, L) sur une fibre standard déjà enterrée.</p>
+        <p class="news-resume">Le NICT (Japon) et cinq partenaires internationaux ont démontré 450 Tb/s sur un lien de 39 km entre l'University College London et le centre de données Telehouse North, à Londres. Ils ont exploité en même temps cinq bandes optiques (O, E, S, C, L) sur une fibre standard déjà enterrée.</p>
+        <p class="news-check"><strong>Vérification :</strong> Selectra confirme les 450 Tb/s sur 39 km de fibre déjà en place. Le résultat a d'abord été présenté le 19 mars 2026 à la conférence OFC, puis détaillé dans ce communiqué.</p>
         <div class="news-links">
           <a href="https://www.eurekalert.org/news-releases/1130094" target="_blank" rel="noopener">Lire l'article ↗</a>
+          <a href="https://selectra.info/telecom/actualites/marche/record-450-terabits-fibre-deja-deployee-londres" target="_blank" rel="noopener">2e source : Selectra ↗</a>
           <a href="pdf/News_2026_06_01.pdf" target="_blank" rel="noopener">Voir le PDF 📄</a>
         </div>
       </article>
 
       <article class="news-card">
         <div class="news-card-top"><span class="news-num">02</span></div>
+        <div class="news-tool">Outil : recherche ponctuelle (phase 1)</div>
         <h3 class="news-card-title">Starlink V3 : la promesse d'un débit proche de la fibre depuis l'espace</h3>
-        <div class="news-bornage">Bornage : Communications Spatiales et Satellites</div>
+        <div class="news-bornage">Bornage : Communications spatiales</div>
         <div class="news-meta">
           <span>📅 18 juin 2026</span>
           <span>Source : DegroupTest</span>
           <span>Auteur : Maxime Blondet</span>
+          <span>Trouvée le : 13 septembre 2026</span>
         </div>
-        <p class="news-resume">Starlink franchit les 10 millions d'abonnés dans le monde et prépare le déploiement de ses satellites de troisième génération V3, promettant des débits descendants au gigabit par seconde.</p>
+        <p class="news-resume">Starlink franchit les 10 millions d'abonnés dans le monde et prépare le déploiement de ses satellites de troisième génération V3, qui promettent des débits descendants au gigabit par seconde.</p>
+        <p class="news-check"><strong>Vérification :</strong> Fierce Network indique 10,3 millions d'abonnés au 1er juin 2026, d'après SpaceX. Le gigabit reste une promesse liée aux satellites V3.</p>
         <div class="news-links">
           <a href="https://www.degrouptest.com/actualite/revolution-starlink-v3-le-bond-en-avant-technique-qui-pulverise-les-limites-du-satellite" target="_blank" rel="noopener">Lire l'article ↗</a>
+          <a href="https://www.fierce-network.com/broadband/starlink-broadband-marches-onward-16m-new-global-subs-q3" target="_blank" rel="noopener">2e source : Fierce Network ↗</a>
           <a href="pdf/News_2026_06_18.pdf" target="_blank" rel="noopener">Voir le PDF 📄</a>
         </div>
       </article>
@@ -211,32 +295,40 @@
 
       <article class="news-card">
         <div class="news-card-top"><span class="news-num">01</span></div>
-        <h3 class="news-card-title">Cartographie mondiale des câbles sous-marins qui font tourner Internet (édition 2026)</h3>
-        <div class="news-bornage">Bornage : Réseaux Terrestres à Très Haut Débit</div>
+        <div class="news-tool">Outil : recherche ponctuelle (phase 1)</div>
+        <h3 class="news-card-title">Google inaugure Nuvem, un câble de 7 000 km entre les États-Unis et le Portugal</h3>
+        <div class="news-bornage">Bornage : Réseaux terrestres à très haut débit</div>
         <div class="news-meta">
-          <span>📅 2 juillet 2026</span>
-          <span>Source : Mappr</span>
-          <span>Auteur : Non précisé</span>
+          <span>📅 23 juillet 2026</span>
+          <span>Source : Euronews</span>
+          <span>Auteur : Ema Gil Pires</span>
+          <span>Trouvée le : 8 décembre 2026</span>
         </div>
-        <p class="news-resume">Basée sur le jeu de données TeleGeography de juillet 2026, l'analyse recense 694 systèmes de câbles sous-marins connectés à 1 893 stations d'atterrissage dans le monde, transportant plus de 99 % du trafic intercontinental — les satellites, Starlink inclus, ne représentant qu'une fraction marginale de ce trafic.</p>
+        <p class="news-resume">Le 21 juillet 2026, Google a inauguré à Lisbonne le câble transatlantique Nuvem : environ 7 000 km entre Myrtle Beach (Caroline du Sud) et Sines (Portugal), via les Bermudes et les Açores. D'après Reuters, il compte 16 paires de fibres pour environ 384 Tb/s. L'opérateur portugais MEO est partenaire ; la mise en service est attendue en 2027.</p>
+        <p class="news-check"><strong>Vérification :</strong> Marine Technology News confirme l'inauguration du 21 juillet à Lisbonne.</p>
         <div class="news-links">
-          <a href="https://www.mappr.co/submarine-internet-cables/" target="_blank" rel="noopener">Lire l'article ↗</a>
-          <a href="pdf/News_2026_07_02.pdf" target="_blank" rel="noopener">Voir le PDF 📄</a>
+          <a href="https://fr.euronews.com/next/2026/07/23/7-000-km-de-cables-sous-marins-vont-relier-le-portugal-aux-etats-unis-quest-ce-que-nuvem" target="_blank" rel="noopener">Lire l'article ↗</a>
+          <a href="https://www.marinetechnologynews.com/amp/news/google-transatlantic-cable-connects-664450" target="_blank" rel="noopener">2e source : Marine Technology News ↗</a>
+          <a class="pdf-missing" href="#">PDF à ajouter 📄</a>
         </div>
       </article>
 
       <article class="news-card">
         <div class="news-card-top"><span class="news-num">02</span></div>
+        <div class="news-tool">Outil : recherche ponctuelle (phase 1)</div>
         <h3 class="news-card-title">Starship déploie les premiers satellites Starlink V3 lors de son 13ᵉ vol d'essai</h3>
-        <div class="news-bornage">Bornage : Communications Spatiales et Satellites</div>
+        <div class="news-bornage">Bornage : Communications spatiales</div>
         <div class="news-meta">
           <span>📅 24 juillet 2026</span>
           <span>Source : Engadget</span>
           <span>Auteur : Mariella Moon</span>
+          <span>Trouvée le : 13 septembre 2026</span>
         </div>
-        <p class="news-resume">Starship a déployé pour la première fois 20 satellites Starlink V3, des satellites conçus pour supporter jusqu'à 1 Tbps de débit descendant et 160 Gbps en liaison montante (10 et 22 fois plus que la génération V2), avant de se désintégrer dans l'atmosphère 20 minutes plus tard.</p>
+        <p class="news-resume">Starship a déployé pour la première fois 20 satellites Starlink V3, conçus pour 1 Tbps en descendant et 160 Gbps en montant (10 et 22 fois plus que la génération V2). Le vol étant suborbital, les satellites se sont désintégrés dans l'atmosphère une vingtaine de minutes plus tard.</p>
+        <p class="news-check"><strong>Vérification :</strong> Space.com confirme les 20 satellites V3 déployés pendant un vol suborbital, sans mise en orbite durable.</p>
         <div class="news-links">
           <a href="https://www.engadget.com/2222979/spacex-13th-starship-flight-test-launches-with-starlink-s-next-gen-satellites/" target="_blank" rel="noopener">Lire l'article ↗</a>
+          <a href="https://www.space.com/space-exploration/launches-spacecraft/spacexs-starship-megarocket-makes-the-softest-splashdown-ever-after-launching-next-gen-starlink-satellites-in-flight-13-test-video" target="_blank" rel="noopener">2e source : Space.com ↗</a>
           <a href="pdf/News_2026_07_24.pdf" target="_blank" rel="noopener">Voir le PDF 📄</a>
         </div>
       </article>
@@ -247,32 +339,40 @@
 
       <article class="news-card">
         <div class="news-card-top"><span class="news-num">01</span></div>
-        <h3 class="news-card-title">Intrication quantique record sur 420 km de fibre optique</h3>
-        <div class="news-bornage">Bornage : Records et Innovations en Transmission</div>
+        <div class="news-tool">Outil : recherche ponctuelle (phase 1)</div>
+        <h3 class="news-card-title">Le câble SHV-HK relie le Cambodge à Hong Kong</h3>
+        <div class="news-bornage">Bornage : Réseaux terrestres à très haut débit</div>
         <div class="news-meta">
-          <span>📅 11 août 2026</span>
-          <span>Source : Lumière sur Gaia (Physical Review Letters)</span>
+          <span>📅 4 août 2026</span>
+          <span>Source : Lepetitjournal Cambodge</span>
           <span>Auteur : Non précisé</span>
+          <span>Trouvée le : 8 décembre 2026</span>
         </div>
-        <p class="news-resume">Une équipe de l'Université des sciences et technologies de Chine à Hefei a intriqué deux mémoires quantiques atomiques à travers 420 km de fibre optique, soit huit fois le précédent record de 50 km établi par la même équipe en 2020.</p>
+        <p class="news-resume">Long de 2 938 km, le câble SHV-HK relie Sihanoukville (Cambodge) à Hong Kong avec une capacité de conception de 80 Tb/s sur 4 paires de fibres. Il a atterri fin juillet 2026 à la station de China Unicom à Tseung Kwan O. Le projet, de 165 millions de dollars, est cofinancé par le Cambodge et une entreprise publique chinoise.</p>
+        <p class="news-check"><strong>Vérification :</strong> Submarine Networks confirme la longueur, les 80 Tb/s et les 4 paires. Attention : 80 Tb/s est une capacité de conception, pas le débit déjà activé.</p>
         <div class="news-links">
-          <a href="https://lumieresurgaia.com/2026/08/intrication-quantique-record-deux-memoires-atomiques-reliees-par-420-km-de-fibre-optique/" target="_blank" rel="noopener">Lire l'article ↗</a>
-          <a href="pdf/News_2026_08_29.pdf" target="_blank" rel="noopener">Voir le PDF 📄</a>
+          <a href="https://lepetitjournal.com/cambodge/cambodge-renforce-sa-connexion-mondiale-avec-un-nouveau-cable-sous-marin-450197" target="_blank" rel="noopener">Lire l'article ↗</a>
+          <a href="https://www.submarinenetworks.com/en/systems/intra-asia/shcs/china-unicom-advances-landing-of-the-shv-hk-subsea-cable-in-hong-kong" target="_blank" rel="noopener">2e source : Submarine Networks ↗</a>
+          <a class="pdf-missing" href="#">PDF à ajouter 📄</a>
         </div>
       </article>
 
       <article class="news-card">
         <div class="news-card-top"><span class="news-num">02</span></div>
+        <div class="news-tool">Outil : recherche ponctuelle (phase 1)</div>
         <h3 class="news-card-title">SpaceX demande à la FCC le feu vert pour 100 000 satellites V3</h3>
-        <div class="news-bornage">Bornage : Communications Spatiales et Satellites</div>
+        <div class="news-bornage">Bornage : Communications spatiales</div>
         <div class="news-meta">
           <span>📅 13 août 2026</span>
           <span>Source : SpaceX France</span>
-          <span>Auteur : Non précisé</span>
+          <span>Auteur : Eric Durand</span>
+          <span>Trouvée le : 13 septembre 2026</span>
         </div>
-        <p class="news-resume">SpaceX a déposé en juillet 2026 une demande distincte pour jusqu'à 100 000 satellites V3 dédiés à la connectivité, à ne pas confondre avec le projet Starmind de février portant sur un million de satellites-centres de données.</p>
+        <p class="news-resume">SpaceX a déposé en juillet 2026 une demande distincte pour jusqu'à 100 000 satellites V3 dédiés à la connectivité, à ne pas confondre avec le projet Starmind de février, qui porte sur un million de satellites-centres de données.</p>
+        <p class="news-check"><strong>Vérification :</strong> Space.com confirme la demande à la FCC, repérée le 9 juillet 2026. À la date des articles, la FCC ne l'avait pas encore approuvée.</p>
         <div class="news-links">
           <a href="https://www.spacexfrance.com/starlink-v3-100000-satellites-fcc/" target="_blank" rel="noopener">Lire l'article ↗</a>
+          <a href="https://www.space.com/space-exploration/satellites/spacex-wants-to-launch-100-000-starlink-satellites-to-orbit" target="_blank" rel="noopener">2e source : Space.com ↗</a>
           <a href="pdf/News_2026_08_13.pdf" target="_blank" rel="noopener">Voir le PDF 📄</a>
         </div>
       </article>
@@ -283,31 +383,40 @@
 
       <article class="news-card">
         <div class="news-card-top"><span class="news-num">01</span></div>
-        <h3 class="news-card-title">Meta annonce Petal, un câble sous-marin d&#x27;un pétabit par seconde entre les États-Unis et la France</h3>
-        <div class="news-bornage">Bornage : Réseaux Terrestres à Très Haut Débit</div>
+        <div class="news-tool">Outil : recherche ponctuelle (phase 1)</div>
+        <h3 class="news-card-title">Meta annonce Petal, un câble sous-marin d'un pétabit par seconde entre les États-Unis et la France</h3>
+        <div class="news-bornage">Bornage : Réseaux terrestres à très haut débit</div>
         <div class="news-meta">
           <span>📅 22 septembre 2026</span>
           <span>Source : TechRepublic France</span>
           <span>Auteur : Eric Mboizi</span>
+          <span>Trouvée le : 30 novembre 2026</span>
         </div>
-        <p class="news-resume">Meta prévoit Petal, un câble d&#x27;environ 7 000 km entre les États-Unis et la France, conçu pour 1 Pb/s. Chaque brin de fibre contient deux cœurs optiques, ce qui double la capacité de son câble Anjana (environ 0,5 Pb/s) avec le même nombre de paires de fibres. La mise en service est prévue en 2029.</p>
+        <p class="news-resume">Meta prévoit Petal, un câble d'environ 7 000 km entre les États-Unis et la France, conçu pour 1 Pb/s. Chaque brin de fibre contient deux cœurs optiques, ce qui double la capacité de son câble Anjana (environ 0,5 Pb/s) avec le même nombre de paires de fibres. La mise en service est prévue en 2029.</p>
+        <p class="news-check"><strong>Vérification :</strong> Annonce officielle de Meta du 21 septembre 2026, qui cite NEC, Sumitomo Electric et Orange pour l'atterrage en France.</p>
         <div class="news-links">
           <a href="https://www.techrepublic.com/fr/article/news-meta-petal-subsea-cable-emea-france-us/" target="_blank" rel="noopener">Lire l'article ↗</a>
+          <a href="https://about.fb.com/news/2026/09/announcing-petal-meta-petabit-transoceanic-cable/" target="_blank" rel="noopener">2e source : Meta (annonce officielle) ↗</a>
           <a href="pdf/News_2026_09_22.pdf" target="_blank" rel="noopener">Voir le PDF 📄</a>
         </div>
       </article>
+
       <article class="news-card">
         <div class="news-card-top"><span class="news-num">02</span></div>
+        <div class="news-tool">Outil : recherche ponctuelle (phase 1)</div>
         <h3 class="news-card-title">Starship met en orbite les 26 premiers satellites Starlink V3 opérationnels</h3>
-        <div class="news-bornage">Bornage : Communications Spatiales et Satellites</div>
+        <div class="news-bornage">Bornage : Communications spatiales</div>
         <div class="news-meta">
           <span>📅 29 septembre 2026</span>
           <span>Source : TelecomTV</span>
           <span>Auteur : James Pearce</span>
+          <span>Trouvée le : 30 novembre 2026</span>
         </div>
-        <p class="news-resume">Lors de son 14e vol d&#x27;essai, le 28 septembre, Starship a atteint l&#x27;orbite et déployé 26 satellites Starlink V3. Chacun offre 1 Tbit/s en descendant et 160 Gbit/s en montant, bien plus que les V2. Le service aux clients doit commencer quelques semaines après les tests.</p>
+        <p class="news-resume">Lors de son 14ᵉ vol d'essai, le 28 septembre, Starship a atteint l'orbite et déployé 26 satellites Starlink V3. Chacun offre 1 Tbit/s en descendant et 160 Gbit/s en montant, bien plus que les V2. Le service aux clients doit commencer quelques semaines après les tests.</p>
+        <p class="news-check"><strong>Vérification :</strong> Space.com confirme le premier vol orbital de Starship et les 26 satellites V3 déployés le 28 septembre 2026.</p>
         <div class="news-links">
           <a href="https://www.telecomtv.com/content/next-gen-telco-infra/spacex-deploys-v3-starlink-satellites-as-starship-reaches-orbit-56354/" target="_blank" rel="noopener">Lire l'article ↗</a>
+          <a href="https://www.space.com/space-exploration/launches-spacecraft/wow-watch-spacexs-starship-megarocket-deploy-satellites-into-orbit-for-1st-time-ever-photos-video" target="_blank" rel="noopener">2e source : Space.com ↗</a>
           <a href="pdf/News_2026_09_29.pdf" target="_blank" rel="noopener">Voir le PDF 📄</a>
         </div>
       </article>
@@ -318,31 +427,40 @@
 
       <article class="news-card">
         <div class="news-card-top"><span class="news-num">01</span></div>
+        <div class="news-tool">Outil : recherche ponctuelle (phase 1)</div>
         <h3 class="news-card-title">Astrolight établit des liaisons laser satellite-sol à 1 Gbit/s avec la station grecque de Holomondas</h3>
-        <div class="news-bornage">Bornage : Communications Spatiales et Satellites</div>
+        <div class="news-bornage">Bornage : Communications spatiales</div>
         <div class="news-meta">
           <span>📅 9 octobre 2026</span>
           <span>Source : Via Satellite</span>
           <span>Auteur : Mark Holmes</span>
+          <span>Trouvée le : 30 novembre 2026</span>
         </div>
-        <p class="news-resume">Suite de la news de mai : le terminal laser ATLAS-1, embarqué sur le nanosatellite ERMIS-3, communique avec la station sol de Holomondas en Grèce. Le lien est passé de la première connexion à un fonctionnement normal à 1 Gbit/s en une semaine, avec une marge qui permettrait 10 Gbit/s. Les deux côtés sont pilotés à distance depuis la Lituanie.</p>
+        <p class="news-resume">Suite des news de mars et de mai : le terminal laser ATLAS-1, embarqué sur le nanosatellite ERMIS-3, communique avec la station sol de Holomondas en Grèce. Le lien est passé de la première connexion à un fonctionnement normal à 1 Gbit/s en une semaine, avec une marge qui permettrait 10 Gbit/s. Les deux côtés sont pilotés à distance depuis la Lituanie.</p>
+        <p class="news-check"><strong>Vérification :</strong> L'ESA confirme la liaison laser entre ERMIS-3 et Holomondas dans un article du 2 novembre 2026.</p>
         <div class="news-links">
           <a href="https://www.satellitetoday.com/technology/2026/10/09/astrolight-delivers-space-to-ground-laser-communications-links/" target="_blank" rel="noopener">Lire l'article ↗</a>
+          <a href="https://www.esa.int/Applications/Connectivity_and_Secure_Communications/CubeSat_achieves_challenging_laser_link_to_ground" target="_blank" rel="noopener">2e source : ESA ↗</a>
           <a href="pdf/News_2026_10_09.pdf" target="_blank" rel="noopener">Voir le PDF 📄</a>
         </div>
       </article>
+
       <article class="news-card">
         <div class="news-card-top"><span class="news-num">02</span></div>
+        <div class="news-tool">Outil : recherche ponctuelle (phase 1)</div>
         <h3 class="news-card-title">Record mondial : 3,2 Pb/s sur une seule fibre optique à 24 cœurs</h3>
-        <div class="news-bornage">Bornage : Records et Innovations en Transmission</div>
+        <div class="news-bornage">Bornage : Réseaux terrestres à très haut débit<span class="news-tag">Records</span></div>
         <div class="news-meta">
           <span>📅 28 octobre 2026</span>
           <span>Source : Univers Freebox</span>
           <span>Auteur : Maxime Raby</span>
+          <span>Trouvée le : 30 novembre 2026</span>
         </div>
-        <p class="news-resume">Des chercheurs chinois (CICT, laboratoire Peng Cheng, FiberHome Fujikura) ont transmis 3,2 pétabits par seconde, en temps réel et dans les deux sens, sur 10,3 km de fibre à 24 cœurs. C&#x27;est 32 fois la capacité d&#x27;une fibre monomode classique (environ 100 Tb/s). Le résultat reste expérimental.</p>
+        <p class="news-resume">Suite de la news de mars : CICT, le laboratoire Peng Cheng et FiberHome Fujikura ont transmis 3,2 Pb/s, en temps réel et dans les deux sens, sur 10,3 km de fibre à 24 cœurs, soit 28 % de plus que leurs 2,5 Pb/s de mars. C'est 32 fois la capacité d'une fibre monomode classique (environ 100 Tb/s). Le résultat reste expérimental.</p>
+        <p class="news-check"><strong>Vérification :</strong> DegroupTest confirme les chiffres mais nuance : ce n'est pas le record absolu, le NICT ayant atteint 22,9 Pb/s en 2023 sur une fibre expérimentale à 38 cœurs. Le record chinois porte sur la transmission en temps réel dans les deux sens.</p>
         <div class="news-links">
           <a href="https://www.universfreebox.com/article/598843/fibre-optique-record-mondial-pulverise-avec-un-debit-de-32-millions-de-gb-s-sur-une-seule-fibre" target="_blank" rel="noopener">Lire l'article ↗</a>
+          <a href="https://www.degrouptest.com/actualite/fibre-optique-la-chine-annonce-3-2-millions-de-gb-s-mais-ce-n-est-pas-le-record-absolu" target="_blank" rel="noopener">2e source : DegroupTest ↗</a>
           <a href="pdf/News_2026_10_28.pdf" target="_blank" rel="noopener">Voir le PDF 📄</a>
         </div>
       </article>
@@ -353,31 +471,40 @@
 
       <article class="news-card">
         <div class="news-card-top"><span class="news-num">01</span></div>
-        <h3 class="news-card-title">SES teste des appels vidéo par liaison laser entre l&#x27;espace et Rennes</h3>
-        <div class="news-bornage">Bornage : Communications Spatiales et Satellites</div>
+        <div class="news-tool">Outil : recherche ponctuelle (phase 1)</div>
+        <h3 class="news-card-title">SES teste des appels vidéo par liaison laser entre l'espace et Rennes</h3>
+        <div class="news-bornage">Bornage : Communications spatiales</div>
         <div class="news-meta">
           <span>📅 5 novembre 2026</span>
           <span>Source : Advanced Television</span>
           <span>Auteur : Chris Forrester</span>
+          <span>Trouvée le : 30 novembre 2026</span>
         </div>
         <p class="news-resume">SES a envoyé des messages vidéo par une liaison optique bidirectionnelle entre un terminal laser Mynaric CONDOR en orbite et la station sol de Cailabs à Rennes. Le test valide les liens laser pour sa future constellation en orbite moyenne meoSphere.</p>
+        <p class="news-check"><strong>Vérification :</strong> Option Finance reprend le communiqué de SES du 4 novembre : station Cailabs à Rennes, terminal Mynaric CONDOR, mission GRAVITAS de K2.</p>
         <div class="news-links">
           <a href="https://www.advanced-television.com/2026/11/05/ses-tests-video-calls-via-laser/" target="_blank" rel="noopener">Lire l'article ↗</a>
+          <a href="https://www.optionfinance.fr/info-financiere-en-continu/d/2026-11-05-ses-reussit-une-demonstration-dans-le-cadre-de-meosphere-pathfinder-1.html" target="_blank" rel="noopener">2e source : Option Finance ↗</a>
           <a href="pdf/News_2026_11_05.pdf" target="_blank" rel="noopener">Voir le PDF 📄</a>
         </div>
       </article>
+
       <article class="news-card">
         <div class="news-card-top"><span class="news-num">02</span></div>
-        <h3 class="news-card-title">La Bretagne annonce être fibrée à 100 % avec quatre ans d&#x27;avance</h3>
-        <div class="news-bornage">Bornage : Réseaux Terrestres à Très Haut Débit</div>
+        <div class="news-tool">Outil : recherche ponctuelle (phase 1)</div>
+        <h3 class="news-card-title">La Bretagne annonce être fibrée à 100 % avec quatre ans d'avance</h3>
+        <div class="news-bornage">Bornage : Réseaux terrestres à très haut débit</div>
         <div class="news-meta">
           <span>📅 6 novembre 2026</span>
           <span>Source : Ariase</span>
           <span>Auteur : Maxime Blondet</span>
+          <span>Trouvée le : 30 novembre 2026</span>
         </div>
-        <p class="news-resume">Plus de 1,45 million de foyers et d&#x27;entreprises sont éligibles sur le réseau public Bretagne Très Haut Débit, lancé en 2014 pour 1,7 milliard d&#x27;euros. L&#x27;article nuance : selon l&#x27;ANCT, la couverture régionale était de 91 % fin septembre, et tous les locaux ne sont pas encore raccordables.</p>
+        <p class="news-resume">Plus de 1,45 million de foyers et d'entreprises sont éligibles sur le réseau public Bretagne Très Haut Débit, lancé en 2014 pour 1,7 milliard d'euros. L'article nuance : selon l'ANCT, la couverture régionale était de 91 % fin septembre, et tous les locaux ne sont pas encore raccordables.</p>
+        <p class="news-check"><strong>Vérification :</strong> Mégalis Bretagne confirmait en février 2026 l'objectif de 100 % fin 2026. L'annonce du 6 novembre n'a pas été retrouvée sur un site officiel : à vérifier.</p>
         <div class="news-links">
           <a href="https://www.ariase.com/mobile/actualite/fibre-optique-longtemps-a-la-traine-la-bretagne-annonce-etre-fibree-a-100-avec-quatre-ans-d-avance" target="_blank" rel="noopener">Lire l'article ↗</a>
+          <a href="https://www.megalis.bretagne.bzh/app/uploads/2026/02/Lettre-elus-v11-2.pdf" target="_blank" rel="noopener">2e source : Mégalis Bretagne ↗</a>
           <a href="pdf/News_2026_11_06.pdf" target="_blank" rel="noopener">Voir le PDF 📄</a>
         </div>
       </article>
