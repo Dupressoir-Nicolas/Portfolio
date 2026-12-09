@@ -952,3 +952,7 @@ footer span { color: var(--cyan); }
 
 @media (max-width: 900px) { .shot-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 560px) { .shot-grid { grid-template-columns: 1fr; } }
+
+/* Liens dans les pages de stage */
+.stage-prose a, .bullet-list a { color: var(--cyan); text-decoration: none; border-bottom: 1px dashed var(--cyan-dim); }
+.stage-prose a:hover, .bullet-list a:hover { color: var(--txt-hi); }
